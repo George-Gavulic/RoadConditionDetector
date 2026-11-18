@@ -2,7 +2,9 @@ package edu.oakland.roadconditiondetector;
 
 import static android.content.ContentValues.TAG;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 
@@ -10,7 +12,11 @@ import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.github.mikephil.charting.charts.LineChart;
 
@@ -18,10 +24,9 @@ import java.util.Locale;
 
 import edu.oakland.roadconditiondetector.R;
 import edu.oakland.roadconditiondetector.UI.SensorGraphManager;
-import edu.oakland.roadconditiondetector.accelerometer.AccelerometerDataEvent;
-import edu.oakland.roadconditiondetector.accelerometer.AccelerometerService;
-import edu.oakland.roadconditiondetector.gyroscope.GyroscopeDataEvent;
-import edu.oakland.roadconditiondetector.gyroscope.GyroscopeService;
+import edu.oakland.roadconditiondetector.accelerometer.*;
+import edu.oakland.roadconditiondetector.gps.*;
+import edu.oakland.roadconditiondetector.gyroscope.*;
 
 public class MainActivity extends AppCompatActivity implements EventBus.EventListener{
     private TextView accelerometerXTextView;
@@ -39,6 +44,7 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Log.d("MainAct", "onCreate");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -63,31 +69,32 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
         Intent gyroscopeServiceIntent = new Intent(this, GyroscopeService.class);
         startService(accelerometerServiceIntent);
         startService(gyroscopeServiceIntent);
-
+        startGpsWithPermissionCheck();
     }
 
     @Override
     protected void onStart() {
         super.onStart();
+        // Register to listen to the EventBus when the Activity is active
+        EventBus.getInstance().register(this);
 
     }
 
     @Override
     protected void onStop() {
         super.onStop();
+        // Unregister when the Activity goes to the background to prevent memory leaks
+        EventBus.getInstance().unregister(this);
     }
+
     @Override
     protected void onResume() {
         super.onResume();
-        // Register to listen to the EventBus when the Activity is active
-        EventBus.getInstance().register(this);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        // Unregister when the Activity goes to the background to prevent memory leaks
-        EventBus.getInstance().unregister(this);
     }
 
     @Override
@@ -107,7 +114,35 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
             gyroscopeXTextView.setText(String.format(Locale.US, getString(R.string.gyroscope_value), "X", data.getX()));
             gyroscopeYTextView.setText(String.format(Locale.US, getString(R.string.gyroscope_value), "Y", data.getY()));
             gyroscopeZTextView.setText(String.format(Locale.US, getString(R.string.gyroscope_value), "Z", data.getZ()));
+        } else if (event instanceof LocationEvent) {
+            LocationEvent location = (LocationEvent) event;
+            latitudeTextView.setText(String.format(Locale.US, getString(R.string.gps_value), "Latitude:", location.getLatitude()));
+            longitudeTextView.setText(String.format(Locale.US, getString(R.string.gps_value), "Longitude:", location.getLongitude()));
         }
 
     }
+
+    private final ActivityResultLauncher<String> locationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    startGpsService();
+                } else {
+                    Log.d("GPS Controller", "user denied location permission");
+                }
+            });
+
+    private void startGpsWithPermissionCheck() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED) {
+            startGpsService();
+        } else {
+            locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION);
+        }
+    }
+
+    private void startGpsService() {
+        Intent gpsServiceIntent = new Intent(this, GPSService.class);
+        startService(gpsServiceIntent);
+    }
+
 }

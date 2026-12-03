@@ -127,6 +127,7 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
                 if (granted) {
                     startGpsService();
                 } else {
+                    // TODO: handle perm not granted
                     Log.d("GPS Controller", "user denied location permission");
                 }
             });

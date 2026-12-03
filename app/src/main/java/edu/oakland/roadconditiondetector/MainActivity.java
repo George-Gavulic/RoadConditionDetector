@@ -36,6 +36,7 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
     private TextView latitudeTextView;
     private TextView longitudeTextView;
     private TextView speedTextView;
+    
     private TextView gyroscopeXTextView;
     private TextView gyroscopeYTextView;
     private TextView gyroscopeZTextView;
@@ -118,6 +119,7 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
             LocationEvent location = (LocationEvent) event;
             latitudeTextView.setText(String.format(Locale.US, getString(R.string.gps_value), "Latitude:", location.getLatitude()));
             longitudeTextView.setText(String.format(Locale.US, getString(R.string.gps_value), "Longitude:", location.getLongitude()));
+            speedTextView.setText(String.format(Locale.US, getString(R.string.gps_value), "Speed:", location.getSpeed()));
         }
 
     }

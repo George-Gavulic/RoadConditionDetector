@@ -39,9 +39,11 @@ public class GPSController {
             public void onLocationResult(LocationResult result) {
                 Location location = result.getLastLocation();
                 if (location != null) {
+                    float speed = location.hasSpeed() ? location.getSpeed() : 0f;
                     LocationEvent dataEvent = new LocationEvent(
                             location.getLatitude(),
-                            location.getLongitude());
+                            location.getLongitude(),
+                            (speed * 2.237)); // speed in m/s, multiplied for mph
                     EventBus.getInstance().post(dataEvent);
                 }
             }

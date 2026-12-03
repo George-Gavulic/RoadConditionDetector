@@ -136,6 +136,7 @@ public class MainActivity extends AppCompatActivity implements EventBus.EventLis
                 == PackageManager.PERMISSION_GRANTED) {
             startGpsService();
         } else {
+            // TODO: handle perm not granted
             locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION);
         }
     }

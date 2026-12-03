@@ -60,6 +60,7 @@ public class GPSController {
                 context, Manifest.permission.ACCESS_FINE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED;
         if (!hasPermission) {
+            // TODO: handle perm not granted?
             Log.d("GPS Controller", "permission NOT granted");
             return;
         }

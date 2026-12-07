@@ -8,6 +8,8 @@
     <!--    TODO: Maybe add Gyro not avail-->
     <string name="gyroscope_value">%s: %.2f</string>
 
+    <string name="gps_value">%s: %.2f</string>
+
     <!-- Main Activity Layout -->
     <string name="main_activity_title">ROAD CONDITION DETECTOR</string>
     <string name="accelerometer_x_text_view">Accelerometer X</string>

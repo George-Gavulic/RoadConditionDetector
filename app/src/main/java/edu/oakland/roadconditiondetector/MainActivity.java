@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import edu.oakland.roadconditiondetector.roadeventdetector.RoadEventDetector;
 import edu.oakland.roadconditiondetector.ui.RawDataFragment;
 import edu.oakland.roadconditiondetector.ui.RecordFragment;
 import edu.oakland.roadconditiondetector.ui.ReportFragment;
@@ -54,6 +55,8 @@ public class MainActivity extends AppCompatActivity {
         startService(new Intent(this, AccelerometerService.class));
         startService(new Intent(this, GyroscopeService.class));
         startGpsWithPermissionCheck();
+
+        RoadEventDetector.getInstance().start();
     }
 
     private void setUpFragments(Bundle savedInstanceState) {

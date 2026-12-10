@@ -15,9 +15,9 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import edu.oakland.roadconditiondetector.UI.RawDataFragment;
-import edu.oakland.roadconditiondetector.UI.RecordFragment;
-import edu.oakland.roadconditiondetector.UI.ReportFragment;
+import edu.oakland.roadconditiondetector.ui.RawDataFragment;
+import edu.oakland.roadconditiondetector.ui.RecordFragment;
+import edu.oakland.roadconditiondetector.ui.ReportFragment;
 import edu.oakland.roadconditiondetector.accelerometer.AccelerometerService;
 import edu.oakland.roadconditiondetector.gps.GPSService;
 import edu.oakland.roadconditiondetector.gyroscope.GyroscopeService;

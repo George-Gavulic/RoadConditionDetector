@@ -1,4 +1,4 @@
-package edu.oakland.roadconditiondetector.UI;
+package edu.oakland.roadconditiondetector.ui;
 
 import android.graphics.Color;
 import com.github.mikephil.charting.charts.LineChart;

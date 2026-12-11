@@ -21,4 +21,10 @@
     <string name="gyroscope_x_text_view">Gyroscope X</string>
     <string name="gyroscope_y_text_view">Gyroscope Y</string>
     <string name="gyroscope_z_text_view">Gyroscope Z</string>
+
+    <!-- Nav Bar -->
+    <string name="nav_report">Report</string>
+    <string name="nav_record">Record</string>
+    <string name="nav_data">Data</string>
+
 </resources>

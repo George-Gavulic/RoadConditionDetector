@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_report"
+        android:icon="@drawable/ic_warning_24"
+        android:title="@string/nav_report" />
+    <item
+        android:id="@+id/nav_record"
+        android:icon="@drawable/ic_folder_24"
+        android:title="@string/nav_record" />
+    <item
+        android:id="@+id/nav_data"
+        android:icon="@drawable/ic_show_chart_24"
+        android:title="@string/nav_data" />
+</menu>
+

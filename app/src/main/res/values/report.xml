@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="road_event_normal">#2E7D32</color>
+    <color name="road_event_medium">#EF9C00</color>
+    <color name="road_event_high">#C62828</color>
+    <color name="road_condition_unknown">#757575</color>
+
+    <!-- Record tab -->
+    <string name="record_start">Start</string>
+    <string name="record_pause">Pause</string>
+    <string name="record_resume">Resume</string>
+    <string name="record_end">End</string>
+    <string name="record_reset">Reset</string>
+    <string name="record_reset_title">Reset recording?</string>
+    <string name="record_reset_message">This clears the timer, stats and all recorded events.</string>
+    <string name="record_empty_idle">Press Start to begin recording.</string>
+    <string name="record_empty_recording">No road events yet.</string>
+    <string name="report_status_normal">NORMAL</string>
+    <string name="report_status_road_event">ROAD EVENT</string>
+    <string name="report_no_gps">No GPS fix</string>
+    <string name="report_event_title">ROAD EVENT</string>
+    <string name="report_event_title_high">ROAD EVENT · HIGH</string>
+    <string name="report_location">%1$.5f, %2$.5f</string>
+    <string name="report_accel">x %1$.2f  y %2$.2f  z %3$.2f  |Δ| %4$.2f m/s²</string>
+    <plurals name="report_event_count">
+        <item quantity="one">%d event recorded</item>
+        <item quantity="other">%d events recorded</item>
+    </plurals>
+
+    <!-- Report tab -->
+    <string name="report_title">Trip report</string>
+    <string name="condition_label">Road condition</string>
+    <string name="condition_good">Good</string>
+    <string name="condition_fair">Fair</string>
+    <string name="condition_poor">Poor</string>
+    <string name="condition_unknown">Not enough data</string>
+    <string name="condition_need_distance">Record at least %1$.1f km to get a rating.</string>
+    <plurals name="condition_detail">
+        <item quantity="one">%1$d road event over %2$.2f km</item>
+        <item quantity="other">%1$d road events over %2$.2f km</item>
+    </plurals>
+    <string name="stat_time">Recording time</string>
+    <string name="stat_distance">Distance</string>
+    <string name="stat_speed">Average speed</string>
+    <string name="stat_events">Road events</string>
+    <string name="stat_high_events">High-severity events</string>
+    <string name="stat_events_per_km">Events per km</string>
+    <string name="stat_roughness">Average roughness</string>
+    <string name="stat_avg_bump">Average bump strength</string>
+    <string name="stat_worst_bump">Worst bump</string>
+    <string name="stat_none">—</string>
+</resources>

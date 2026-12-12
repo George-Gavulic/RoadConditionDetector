@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import edu.oakland.roadconditiondetector.gps.GPSDeniedEvent;
 import edu.oakland.roadconditiondetector.roadeventdetector.RoadEventDetector;
 import edu.oakland.roadconditiondetector.ui.RawDataFragment;
 import edu.oakland.roadconditiondetector.ui.RecordFragment;
@@ -38,8 +39,9 @@ public class MainActivity extends AppCompatActivity {
                 if (granted) {
                     startGpsService();
                 } else {
-                    // TODO: handle perm not granted
-                    Log.d("GPS Controller", "user denied location permission");
+                    GPSDeniedEvent deniedEvent = new GPSDeniedEvent();
+                    EventBus.getInstance().post(deniedEvent);
+                    Log.d("GPS Controller", "Location permission not granted");
                 }
             });
 
@@ -76,7 +78,6 @@ public class MainActivity extends AppCompatActivity {
                     .commit();
             activeFragment = reportFragment;
         } else {
-            // TODO: check after rotation etc. the FragmentManager restores them, including hidden state
             reportFragment = fm.findFragmentByTag(TAG_REPORT);
             recordFragment = fm.findFragmentByTag(TAG_RECORD);
             rawDataFragment = fm.findFragmentByTag(TAG_DATA);

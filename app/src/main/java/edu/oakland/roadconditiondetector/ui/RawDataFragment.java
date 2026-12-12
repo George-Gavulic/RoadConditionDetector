@@ -15,6 +15,7 @@ import java.util.Locale;
 import edu.oakland.roadconditiondetector.EventBus;
 import edu.oakland.roadconditiondetector.R;
 import edu.oakland.roadconditiondetector.accelerometer.AccelerometerDataEvent;
+import edu.oakland.roadconditiondetector.gps.GPSDeniedEvent;
 import edu.oakland.roadconditiondetector.gps.LocationEvent;
 import edu.oakland.roadconditiondetector.gyroscope.GyroscopeDataEvent;
 
@@ -101,6 +102,10 @@ public class RawDataFragment extends Fragment implements EventBus.EventListener 
             latitudeTextView.setText(String.format(Locale.US, fmt, "Latitude:", location.getLatitude()));
             longitudeTextView.setText(String.format(Locale.US, fmt, "Longitude:", location.getLongitude()));
             speedTextView.setText(String.format(Locale.US, fmt, "Speed:", location.getSpeed()));
+        } else if (event instanceof GPSDeniedEvent) {
+            latitudeTextView.setText("Location Permissions");
+            longitudeTextView.setText("Not Granted");
+            speedTextView.setText("GPS Unavailable");
         }
     }
 }

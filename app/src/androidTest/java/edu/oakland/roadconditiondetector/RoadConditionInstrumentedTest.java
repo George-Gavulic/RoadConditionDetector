@@ -26,6 +26,7 @@ import java.util.List;
 
 import edu.oakland.roadconditiondetector.roadeventdetector.RoadEvent;
 import edu.oakland.roadconditiondetector.roadeventdetector.RoadEventRepository;
+import edu.oakland.roadconditiondetector.ui.MainActivity;
 import edu.oakland.roadconditiondetector.ui.RecordFragment;
 
 @RunWith(AndroidJUnit4.class)

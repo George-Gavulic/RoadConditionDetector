@@ -1,4 +1,4 @@
-package edu.oakland.roadconditiondetector;
+package edu.oakland.roadconditiondetector.ui;
 
 import android.Manifest;
 import android.content.Intent;
@@ -15,11 +15,10 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import edu.oakland.roadconditiondetector.EventBus;
+import edu.oakland.roadconditiondetector.R;
 import edu.oakland.roadconditiondetector.gps.GPSDeniedEvent;
 import edu.oakland.roadconditiondetector.roadeventdetector.RoadEventDetector;
-import edu.oakland.roadconditiondetector.ui.RawDataFragment;
-import edu.oakland.roadconditiondetector.ui.RecordFragment;
-import edu.oakland.roadconditiondetector.ui.ReportFragment;
 import edu.oakland.roadconditiondetector.accelerometer.AccelerometerService;
 import edu.oakland.roadconditiondetector.gps.GPSService;
 import edu.oakland.roadconditiondetector.gyroscope.GyroscopeService;

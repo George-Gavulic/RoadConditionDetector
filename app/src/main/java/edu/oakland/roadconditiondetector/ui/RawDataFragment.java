@@ -99,9 +99,9 @@ public class RawDataFragment extends Fragment implements EventBus.EventListener 
         } else if (event instanceof LocationEvent) {
             LocationEvent location = (LocationEvent) event;
             String fmt = getString(R.string.gps_value);
-            latitudeTextView.setText(String.format(Locale.US, fmt, "Latitude:", location.getLatitude()));
-            longitudeTextView.setText(String.format(Locale.US, fmt, "Longitude:", location.getLongitude()));
-            speedTextView.setText(String.format(Locale.US, fmt, "Speed:", location.getSpeed()));
+            latitudeTextView.setText(String.format(Locale.US, fmt, "Latitude", location.getLatitude()));
+            longitudeTextView.setText(String.format(Locale.US, fmt, "Longitude", location.getLongitude()));
+            speedTextView.setText(String.format(Locale.US, fmt, "Speed", location.getSpeed()));
         } else if (event instanceof GPSDeniedEvent) {
             latitudeTextView.setText("Location Permissions");
             longitudeTextView.setText("Not Granted");

@@ -133,9 +133,9 @@ public class SensorGraphManager implements EventBus.EventListener {
         accelerometerData.addEntry(new Entry(accelerometerEntryCount, z), 2);
         accelerometerEntryCount++;
 
-        if (accelerometerData.getDataSetByIndex(0).getEntryCount() > 500) {
-            for (int i = 0; i < 3; i++) accelerometerData.getDataSetByIndex(i).removeFirst();
-        }
+//        if (accelerometerData.getDataSetByIndex(0).getEntryCount() > 2500) {
+//            for (int i = 0; i < 3; i++) accelerometerData.getDataSetByIndex(i).removeFirst();
+//        }
         chartAccelerometer.notifyDataSetChanged();
         chartAccelerometer.invalidate();
     }
@@ -146,9 +146,9 @@ public class SensorGraphManager implements EventBus.EventListener {
         gyroscopeData.addEntry(new Entry(gyroscopeEntryCount, z), 2);
         gyroscopeEntryCount++;
 
-        if (gyroscopeData.getDataSetByIndex(0).getEntryCount() > 500) {
-            for (int i = 0; i < 3; i++) gyroscopeData.getDataSetByIndex(i).removeFirst();
-        }
+//        if (gyroscopeData.getDataSetByIndex(0).getEntryCount() > 500) {
+//            for (int i = 0; i < 3; i++) gyroscopeData.getDataSetByIndex(i).removeFirst();
+//        }
         chartGyroscope.notifyDataSetChanged();
         chartGyroscope.invalidate();
     }

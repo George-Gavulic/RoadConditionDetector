@@ -31,6 +31,10 @@ public class EventBus {
         }
     }
 
+    public void clear() {
+        subscribers.clear();
+    }
+
     public interface EventListener {
         void onEvent(Object event);
     }

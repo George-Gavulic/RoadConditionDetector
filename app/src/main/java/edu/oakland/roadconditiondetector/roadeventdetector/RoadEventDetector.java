@@ -4,8 +4,6 @@ import edu.oakland.roadconditiondetector.EventBus;
 import edu.oakland.roadconditiondetector.accelerometer.AccelerometerDataEvent;
 import edu.oakland.roadconditiondetector.gps.LocationEvent;
 
-// TODO: go over in more detail for numbers n stuff
-
 public class RoadEventDetector implements EventBus.EventListener {
     private static final double TRIGGER_THRESHOLD = 6.0;
 
